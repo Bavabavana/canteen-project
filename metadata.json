@@ -1,0 +1,6 @@
+{
+  "name": "Smart Canteen",
+  "description": "College canteen pre-ordering platform — Good Food. Zero Waiting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

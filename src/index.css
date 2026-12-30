@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme {
+  /* THE CAMPUS FOOD CLUB Theme */
+  --color-electric: #6C3CE9;
+  --color-electric-dark: #5428CA;
+  --color-electric-soft: #EDE4FF;
+  --color-sunshine: #FFD43B;
+  --color-sunshine-dark: #F2BD11;
+  --color-sunshine-soft: #FFF5CC;
+  --color-coral: #FF6B6B;
+  --color-coral-dark: #E84B4B;
+  --color-coral-soft: #FFE4E4;
+  --color-lavender: #F7F3FF;
+  --color-lavender-deep: #ECE3FF;
+  --color-charcoal: #1C1830;
+  --color-charcoal-muted: #554E70;
+  --color-charcoal-faint: #7E7796;
+  --color-mint: #10B981;
+  --color-mint-soft: #D6F8EC;
+
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #F7F3FF;
+    color: #1C1830;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F7F3FF;
+    color: #1C1830;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft playful polka / grid dot backdrop for vibrant startup feel */
+.bg-club-dots {
+  background-image: radial-gradient(rgba(108, 60, 233, 0.14) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stickerFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(-1deg);
+  }
+}
+
+@keyframes stickerFloatAlt {
+  0%, 100% {
+    transform: translateY(0px) rotate(4deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+@keyframes stickerFloatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+@keyframes cartBump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.28) rotate(-6deg);
+  }
+  70% {
+    transform: scale(0.94) rotate(3deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes confirmCirclePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes confirmRingPulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+
+@keyframes confirmTickDraw {
+  from {
+    stroke-dashoffset: 64;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-rise-delay-1 {
+  animation: fadeRise 0.5s cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.animate-fade-rise-delay-2 {
+  animation: fadeRise 0.5s cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+}
+
+.animate-sticker-1 {
+  animation: stickerFloat 4.2s ease-in-out infinite;
+}
+
+.animate-sticker-2 {
+  animation: stickerFloatAlt 4.8s ease-in-out infinite;
+}
+
+.animate-sticker-3 {
+  animation: stickerFloatSlow 5.2s ease-in-out infinite;
+}
+
+.animate-cart-bump {
+  animation: cartBump 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-toast-in {
+  animation: toastSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-confirm-circle {
+  animation: confirmCirclePop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-confirm-ring {
+  animation: confirmRingPulse 1.1s ease-out 0.15s both;
+}
+
+.animate-confirm-tick {
+  stroke-dasharray: 64;
+  stroke-dashoffset: 64;
+  animation: confirmTickDraw 0.45s cubic-bezier(0.65, 0, 0.45, 1) 0.25s forwards;
+}
+
+/* Digital Ticket notch mask styling */
+.ticket-notch-left,
+.ticket-notch-right {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background-color: #F7F3FF;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-rise,
+  .animate-fade-rise-delay-1,
+  .animate-fade-rise-delay-2,
+  .animate-sticker-1,
+  .animate-sticker-2,
+  .animate-sticker-3,
+  .animate-cart-bump,
+  .animate-toast-in,
+  .animate-confirm-circle,
+  .animate-confirm-ring {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .animate-confirm-tick {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
